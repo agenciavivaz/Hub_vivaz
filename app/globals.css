@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Tema claro por padrão (PRD 8). Não há tema escuro nesta versão. */
+
+/* ---------- Tokens Vivaz (PRD 8.1) ---------- */
+:root {
+  --violet-500: #da60f4;
+  --violet-600: #c13ee3;
+  --violet-700: #a419bc;
+  --violet-800: #7a0f8e;
+  --violet-50: #fbf0fe;
+  --violet-100: #f5ddfc;
+  --grad-violet: linear-gradient(135deg, #e07af5 0%, #c24ee5 45%, #8e1aae 100%);
+
+  --ink-900: #1f1821;
+  --ink-800: #2b232f;
+  --ink-700: #3d3540;
+  --ink-500: #6f6873;
+  --ink-300: #b4afb7;
+  --ink-100: #efefef;
+  --ink-50: #f7f6f8;
+  --white: #ffffff;
+
+  --success: #2dbe74;
+  --warning: #f2b61c;
+  --danger: #e5484d;
+  --info: #5b8ff9;
+
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(31, 24, 33, 0.08), 0 1px 1px rgba(31, 24, 33, 0.04);
+  --shadow-md: 0 6px 18px rgba(31, 24, 33, 0.1), 0 2px 4px rgba(31, 24, 33, 0.06);
+  --shadow-violet: 0 14px 38px rgba(164, 25, 188, 0.35), 0 4px 10px rgba(164, 25, 188, 0.18);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+
+  /* ---------- Mapeamento shadcn (PRD 8.1) ---------- */
+  --background: var(--ink-50);
+  --foreground: var(--ink-900);
+  --card: var(--white);
+  --card-foreground: var(--ink-900);
+  --popover: var(--white);
+  --popover-foreground: var(--ink-900);
+  --primary: var(--violet-700);
+  --primary-foreground: var(--white);
+  --secondary: var(--ink-100);
+  --secondary-foreground: var(--ink-900);
+  --muted: var(--ink-100);
+  --muted-foreground: var(--ink-500);
+  /* accent = violet-500 só com texto ink-900 (5,75:1). Nunca texto violet-500 sobre branco. */
+  --accent: var(--violet-500);
+  --accent-foreground: var(--ink-900);
+  /* Hover discreto de menus e botões fantasma: um tom do violeta, não o accent cheio. */
+  --hover: var(--violet-50);
+  --destructive: var(--danger);
+  --border: rgba(31, 24, 33, 0.08);
+  --input: rgba(31, 24, 33, 0.14);
+  --ring: var(--violet-500);
+  --radius: 14px;
+
+  --chart-1: var(--violet-500);
+  --chart-2: var(--violet-800);
+  --chart-3: var(--info);
+  --chart-4: var(--success);
+  --chart-5: var(--warning);
+
+  --sidebar: var(--white);
+  --sidebar-foreground: var(--ink-700);
+  --sidebar-primary: var(--violet-700);
+  --sidebar-primary-foreground: var(--white);
+  --sidebar-accent: var(--violet-50);
+  --sidebar-accent-foreground: var(--ink-900);
+  --sidebar-border: rgba(31, 24, 33, 0.08);
+  --sidebar-ring: var(--violet-500);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-hover: var(--hover);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Paleta Vivaz direta (bg-violet-700, text-ink-500…) */
+  --color-violet-50: var(--violet-50);
+  --color-violet-100: var(--violet-100);
+  --color-violet-500: var(--violet-500);
+  --color-violet-600: var(--violet-600);
+  --color-violet-700: var(--violet-700);
+  --color-violet-800: var(--violet-800);
+  --color-ink-50: var(--ink-50);
+  --color-ink-100: var(--ink-100);
+  --color-ink-300: var(--ink-300);
+  --color-ink-500: var(--ink-500);
+  --color-ink-700: var(--ink-700);
+  --color-ink-800: var(--ink-800);
+  --color-ink-900: var(--ink-900);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  --font-sans: var(--font-montserrat), "Montserrat", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: "Good Times", var(--font-orbitron), "Orbitron", "Eurostile", system-ui, sans-serif;
+
+  /* Cantos: cards/inputs 14px, painéis/modais 22px, pílula em CTA e chips */
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-md);
+  --radius-xl: var(--r-lg);
+  --radius-2xl: var(--r-lg);
+  --radius-pill: var(--r-pill);
+
+  --shadow-xs: var(--shadow-sm);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-violet: var(--shadow-violet);
+
+  --ease-out: var(--ease-out);
+
+  /* Escala do app (PRD 8.2): H1 32 · H2 24 · H3 18 · corpo 14 · caption 12 */
+  --text-h1: 2rem;
+  --text-h1--line-height: 1.15;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.25;
+  --text-h3: 1.125rem;
+  --text-h3--line-height: 1.35;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.5;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background font-sans text-body text-foreground;
+  }
+  :focus-visible {
+    outline: 2px solid var(--violet-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Display: CAIXA ALTA, tracking 0,04em. Só título de página, KPI grande, eyebrow e wordmark. */
+@utility font-display-caps {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@utility eyebrow {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: var(--violet-700);
+}
+
+@utility bg-grad-violet {
+  background-image: var(--grad-violet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
