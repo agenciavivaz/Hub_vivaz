@@ -29,3 +29,4 @@ scripts/migration/data/
 # misc
 .DS_Store
 *.log
+*.pem
