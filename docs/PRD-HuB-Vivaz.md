@@ -434,13 +434,15 @@ Mapeamento para o shadcn: `--background: ink-50` · `--card: white` · `--foregr
 
 | Fase | Entregas | Critério de pronto | Tamanho |
 |---|---|---|---|
-| **F0 Fundação** | Repo Next.js, CI, Vercel preview, tokens Vivaz + shadcn re-tematizado, shell (sidebar, topbar), `CLAUDE.md`, Supabase CLI ligado | Preview no ar com login fake e páginas vazias navegáveis | S |
+| **F0 Fundação** ✅ | Repo Next.js, CI, Vercel preview, tokens Vivaz + shadcn re-tematizado, shell (sidebar, topbar), `CLAUDE.md`, Supabase CLI ligado | Preview no ar com login fake e páginas vazias navegáveis | S |
 | **F1 Dados e auth** | Ensaio completo da migração (10.2, passos 1 a 9), migrations 0001 a 0010, RLS nova, auth hook, tipos gerados | `validation-report.md` 100% verde. Login real do admin no preview | M |
 | **F2 Núcleo agência** | Login, convite e reset, Usuários e acessos, Clientes (lista + 360° com Visão geral, Acessos e Integrações), Cockpit | Diego gerencia acessos da Sétima sem SQL | M |
 | **F3 Reuniões + atividades** | Editor único, visualizador legado, apresentação, link público, plano → atividades, atividades (lista, kanban, calendário, detalhe, comentários, aprovação) | Fluxo "ata → atividades → cliente aprova" no Playwright | L |
 | **F4 Área do cliente + Sétima** | Área do cliente completa, Performance Meta (cron) + Odoo, Dashboards (embeds), Financeiro em leitura | **Cutover**: checklist 10.3 + Sávio/Timm logam e veem tudo | M |
 | **F5 Financeiro + notificações** | Asaas completo (criar e editar cobrança, NF), notificações in-app e e-mail, Pipedrive, webhooks Make | Cobrança criada pelo HuB aparece no Asaas | M |
 | **F6 Ferramentas, trilhas e IA** | As 7 ferramentas portadas com testes, Trilhas e Playbook, Vivaz AI (Claude), busca ⌘K, Configurações | Resultados das ferramentas iguais ao legado nos casos de teste | L |
+
+**Status:** F0 entregue em 11/12/2026 (ver `docs/CHANGELOG.md`; `supabase link` fica para a F1, quando o projeto existir).
 
 **MVP de cutover = F0 a F4.** Até lá o HuB antigo segue em produção, sem interrupção.
 
