@@ -32,6 +32,13 @@ const AGENCY_PREFIXES = [
 ] as const;
 const ADMIN_PREFIXES = ["/usuarios", "/configuracoes"] as const;
 
+/**
+ * Abas da Cliente 360° só do admin: o colaborador não gerencia usuários nem
+ * integrações (PRD seção 4).
+ */
+export const ADMIN_CLIENT_TABS = ["acessos", "integracoes"] as const;
+const ADMIN_CLIENT_TAB_PATTERN = new RegExp(`^/clientes/[^/]+/(${ADMIN_CLIENT_TABS.join("|")})(/|$)`);
+
 function matchesPrefix(pathname: string, prefix: string): boolean {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
@@ -44,6 +51,7 @@ function matchesPrefix(pathname: string, prefix: string): boolean {
 export function areaForPath(pathname: string): Area {
   if (pathname === "/reunioes" || pathname === "/atividades") return "agency";
   if (ADMIN_PREFIXES.some((p) => matchesPrefix(pathname, p))) return "admin";
+  if (ADMIN_CLIENT_TAB_PATTERN.test(pathname)) return "admin";
   if (AGENCY_PREFIXES.some((p) => matchesPrefix(pathname, p))) return "agency";
   if (matchesPrefix(pathname, "/area-cliente")) return "client";
   return "public";

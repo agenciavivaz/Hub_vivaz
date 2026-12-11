@@ -1,6 +1,7 @@
 import { CalendarPlus, ListPlus, Share2 } from "lucide-react";
 
-import { ClientSlugInitial, ClientSlugTitle, ClientTabs } from "@/components/shell/client-tabs";
+import { ClientSlugInitial, ClientSlugTitle } from "@/components/shell/client-tabs";
+import { ClientTabsForRole } from "@/components/shell/client-tabs-for-role";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -39,7 +40,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
           </div>
         </div>
       </header>
-      <ClientTabs />
+      <ClientTabsForRole />
       <div className="pt-6">{children}</div>
     </>
   );

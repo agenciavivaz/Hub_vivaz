@@ -95,6 +95,18 @@ test.describe("agência", () => {
     await page.goto("/usuarios");
     await expect(page).toHaveURL(/\/dashboard$/);
   });
+
+  test("colaborador não vê nem abre Acessos e Integrações do cliente", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === "mobile", "agência é desktop-first");
+    await loginAs(page, "Colaborador");
+    await page.goto("/clientes/setima");
+    const tabs = page.getByRole("navigation", { name: "Seções do cliente" });
+    await expect(tabs.getByRole("link", { name: "Reuniões" })).toBeVisible();
+    await expect(tabs.getByRole("link", { name: "Acessos" })).toHaveCount(0);
+    await expect(tabs.getByRole("link", { name: "Integrações" })).toHaveCount(0);
+    await page.goto("/clientes/setima/integracoes");
+    await expect(page).toHaveURL(/\/dashboard$/);
+  });
 });
 
 test.describe("área do cliente", () => {

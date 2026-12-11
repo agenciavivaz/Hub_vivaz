@@ -11,15 +11,15 @@ import { cn } from "@/lib/utils";
  * Abas da Cliente 360° com URL própria (/clientes/setima/reunioes, não ?tab=).
  * O slug é dado de request: tudo que lê a URL fica dentro de <Suspense>.
  */
-export function ClientTabs() {
+export function ClientTabs({ showAdminTabs }: { showAdminTabs: boolean }) {
   return (
     <Suspense fallback={<div aria-hidden className="h-10 border-b" />}>
-      <ClientTabsWithParams />
+      <ClientTabsWithParams showAdminTabs={showAdminTabs} />
     </Suspense>
   );
 }
 
-function ClientTabsWithParams() {
+function ClientTabsWithParams({ showAdminTabs }: { showAdminTabs: boolean }) {
   const { slug } = useParams<{ slug: string }>();
   const pathname = usePathname();
   const base = `/clientes/${slug}`;
@@ -27,7 +27,7 @@ function ClientTabsWithParams() {
   return (
     <nav aria-label="Seções do cliente" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <ul className="flex min-w-max gap-1 border-b">
-        {CLIENT_TABS.map((tab) => {
+        {CLIENT_TABS.filter((tab) => showAdminTabs || !("adminOnly" in tab)).map((tab) => {
           const href = tab.segment ? `${base}/${tab.segment}` : base;
           const active = tab.segment
             ? pathname === href || pathname.startsWith(`${href}/`)

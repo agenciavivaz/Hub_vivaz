@@ -19,6 +19,11 @@ describe("areaForPath", () => {
     ["/ferramentas/dre-projetado", "agency"],
     ["/usuarios", "admin"],
     ["/configuracoes", "admin"],
+    ["/clientes/setima/acessos", "admin"],
+    ["/clientes/setima/integracoes", "admin"],
+    ["/clientes/setima/integracoes/meta", "admin"],
+    ["/clientes/setima/financeiro", "agency"],
+    ["/clientes/acessos", "agency"],
     ["/area-cliente", "client"],
     ["/area-cliente/reunioes/123", "client"],
   ] as const)("%s → %s", (path, area) => {
@@ -54,6 +59,19 @@ describe("decideAccess", () => {
   it("colaborador não acessa Usuários nem Configurações", () => {
     expect(decideAccess("/usuarios", "collaborator")).toEqual({ type: "redirect", to: "/dashboard" });
     expect(decideAccess("/configuracoes", "collaborator")).toEqual({ type: "redirect", to: "/dashboard" });
+  });
+
+  it("colaborador não abre Acessos nem Integrações do cliente, mas abre as outras abas", () => {
+    expect(decideAccess("/clientes/setima/acessos", "collaborator")).toEqual({
+      type: "redirect",
+      to: "/dashboard",
+    });
+    expect(decideAccess("/clientes/setima/integracoes", "collaborator")).toEqual({
+      type: "redirect",
+      to: "/dashboard",
+    });
+    expect(decideAccess("/clientes/setima/reunioes", "collaborator")).toEqual({ type: "allow" });
+    expect(decideAccess("/clientes/setima/acessos", "admin")).toEqual({ type: "allow" });
   });
 
   it("cliente não acessa a agência e volta para a área do cliente", () => {

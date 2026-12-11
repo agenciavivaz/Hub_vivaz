@@ -65,8 +65,8 @@ export const CLIENT_TABS = [
   { label: "Performance", segment: "performance" },
   { label: "Dashboards", segment: "dashboards" },
   { label: "Financeiro", segment: "financeiro" },
-  { label: "Acessos", segment: "acessos" },
-  { label: "Integrações", segment: "integracoes" },
+  { label: "Acessos", segment: "acessos", adminOnly: true },
+  { label: "Integrações", segment: "integracoes", adminOnly: true },
   { label: "Trilhas", segment: "trilhas" },
   { label: "IA", segment: "ia" },
 ] as const;
